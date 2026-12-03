@@ -1,0 +1,54 @@
+{% extends 'base.html' %} 
+{% load static %}
+
+{% block content %}
+<div class="home-content">
+    <form action="" class="mb-4">
+        <div class="mb-3">
+            <label class="form-label">Search for Song</label>
+            <input type="text" class="form-control" name="searchSong">
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+    
+    <p>Searching for: {{ searchTerm }}</p>
+    <p class="text-muted">Total songs found: {{ musics.count }}</p>
+    
+    <!-- Debug info -->
+    <div class="alert alert-info">
+        <strong>Debug Info:</strong> 
+        Total songs in database: {{ musics.count }} | 
+        Songs being displayed: {{ musics|length }}
+        <br>
+        <a href="{% url 'debug_songs' %}" class="btn btn-sm btn-outline-info mt-2">View All Songs in Database</a>
+    </div>
+    
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for music in musics %}
+        <div class="col mb-4">
+            <div class="card h-100 music-card">
+                <a href="{% url 'player' music.id %}">
+                    {% if music.image %}
+                        <img class="card-img-top" src="{{ music.image.url }}" alt="{{ music.title }}" style="height:400px; object-fit: cover;" />
+                    {% else %}
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <i class="fas fa-music music-icon"></i>
+                        </div>
+                    {% endif %}
+                </a>
+                <div class="card-body d-flex flex-column">
+                    <h4 class="card-title fw-bold">{{ music.title}}</h4>
+                    <h5 class="card-text">{{ music.artist}}</h5>
+                    
+                    {% if music.audio_link %}
+                    <a href="{{ music.audio_link }}" class="btn btn-primary mt-auto">
+                        Song Link
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}
